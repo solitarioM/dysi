@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturno de Amor</title>
+  <style>
+    .birthday-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.22), transparent 18%),
+    radial-gradient(circle at 80% 18%, rgba(255,230,180,.18), transparent 20%),
+    radial-gradient(circle at 50% 72%, rgba(255,255,255,.12), transparent 26%),
+    linear-gradient(180deg, rgba(255,214,235,.55) 0%, rgba(255,164,205,.28) 35%, rgba(255,120,170,.12) 100%);
+}
+
+.bokeh{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 10% 30%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 25% 65%, rgba(255,240,200,.35) 0 3px, transparent 4px),
+    radial-gradient(circle at 40% 18%, rgba(255,255,255,.28) 0 2px, transparent 4px),
+    radial-gradient(circle at 65% 28%, rgba(255,230,250,.35) 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,.3) 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 25%, rgba(255,230,180,.28) 0 5px, transparent 6px);
+  filter:blur(2px);
+  opacity:.9;
+}
+
+.balloons{
+  position:absolute;
+  top:14%;
+  display:flex;
+  gap:14px;
+  align-items:flex-end;
+}
+
+.balloons.left{ left:2%; }
+.balloons.right{ right:2%; }
+
+.balloon{
+  position:relative;
+  width:54px;
+  height:72px;
+  border-radius:50% 50% 46% 46%;
+  display:inline-block;
+  box-shadow:inset -10px -12px 20px rgba(0,0,0,.12), 0 0 18px rgba(255,255,255,.18);
+  animation:floatBalloon 4s ease-in-out infinite;
+}
+
+.balloon::before{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  left:50%;
+  bottom:-5px;
+  transform:translateX(-50%) rotate(45deg);
+  background:inherit;
+}
+
+.balloon::after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:95px;
+  left:50%;
+  top:100%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,.45);
+}
+
+.balloon.pink{ background:linear-gradient(135deg,#ff89c5,#ff4fa3); }
+.balloon.gold{ background:linear-gradient(135deg,#ffd56b,#ffb200); }
+.balloon.white{ background:linear-gradient(135deg,#ffffff,#ececec); }
+.balloon.rose{ background:linear-gradient(135deg,#ffc1d9,#ff89b5); }
+
+.balloon:nth-child(2){ animation-delay:.5s; }
+.balloon:nth-child(3){ animation-delay:1s; }
+.balloon:nth-child(4){ animation-delay:1.5s; }
+
+@keyframes floatBalloon{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-10px); }
+}
+
+.cake{
+  position:absolute;
+  bottom:28px;
+  width:130px;
+  height:130px;
+  opacity:.9;
+  filter:drop-shadow(0 0 16px rgba(255,180,220,.35));
+}
+
+.cake-left{ left:6%; }
+.cake-right{ right:8%; transform:scale(1.08); }
+
+.cake-top,
+.cake-middle,
+.cake-bottom{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:16px;
+}
+
+.cake-bottom{
+  width:130px;
+  height:42px;
+  bottom:0;
+  background:linear-gradient(180deg,#ffb3d7,#ff88bf);
+}
+
+.cake-middle{
+  width:102px;
+  height:34px;
+  bottom:32px;
+  background:linear-gradient(180deg,#ffd7ea,#ffb9d8);
+}
+
+.cake-top{
+  width:76px;
+  height:28px;
+  bottom:58px;
+  background:linear-gradient(180deg,#fff0f7,#ffd8eb);
+}
+
+.candle{
+  position:absolute;
+  width:10px;
+  height:24px;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:82px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#fff,#ff8ac2);
+}
+
+.candle::before{
+  content:"";
+  position:absolute;
+  width:12px;
+  height:18px;
+  left:50%;
+  transform:translateX(-50%);
+  top:-16px;
+  border-radius:50% 50% 50% 50%;
+  background:radial-gradient(circle at 50% 60%, #fff2a6 0%, #ffcc3d 45%, #ff7a00 100%);
+  box-shadow:0 0 14px rgba(255,190,0,.7);
+  animation:flicker 1s ease-in-out infinite;
+}
+
+@keyframes flicker{
+  0%,100%{ transform:translateX(-50%) scale(1); opacity:1; }
+  50%{ transform:translateX(-50%) scale(1.08); opacity:.85; }
+}
+
+.confetti{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,225,120,.7) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,140,200,.7) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(120,255,220,.7) 0 1px, transparent 2px);
+  background-size: 140px 140px, 170px 170px, 120px 120px, 200px 200px;
+  background-position: 0 0, 40px 60px, 80px 20px, 120px 90px;
+  opacity:.35;
+}
+    :root{
+      --pink:#744dff;
+      --pink-soft:#ff8e8a;
+      --violet:#ff4d4d;
+      --white:#ffffff;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:"Segoe UI", system-ui, sans-serif;
+    }
+
+    html, body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top, #ffb7d5 0%, #ff8fc2 28%, #ff6faf 55%, #5b0f3d 100%);
+  color:white;
+}
+    
+
+    body{
+      position:relative;
+    }
+
+    #scene3d{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      display:block;
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      border-radius:50%;
+      opacity:.8;
+      animation:twinkle linear infinite;
+      box-shadow:0 0 8px rgba(255,255,255,.9);
+    }
+
+    @keyframes twinkle{
+      0%,100%{ transform:scale(1); opacity:.35; }
+      50%{ transform:scale(1.8); opacity:1; }
+    }
+
+    .moon{
+      position:fixed;
+      top:7%;
+      right:6%;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      z-index:2;
+      background:
+        radial-gradient(circle at 35% 30%, #ffffff 0%, #f8f8f8 28%, #e8e8e8 55%, #cfcfcf 100%);
+      box-shadow:
+        0 0 30px rgba(255,255,255,.8),
+        0 0 70px rgba(255,255,255,.35),
+        0 0 120px rgba(255,255,255,.12);
+      filter:blur(.1px);
+      animation:floatMoon 4s ease-in-out infinite;
+    }
+
+    .moon::before,
+    .moon::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(180,180,180,.22);
+    }
+
+    .moon::before{
+      width:20px;
+      height:20px;
+      top:28px;
+      left:30px;
+    }
+
+    .moon::after{
+      width:14px;
+      height:14px;
+      top:65px;
+      left:62px;
+    }
+
+    @keyframes floatMoon{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-6px); }
+    }
+
+    .ui{
+      position:fixed;
+      inset:0;
+      z-index:4;
+      pointer-events:none;
+    }
+
+    .title{
+  position:absolute;
+  top:2%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  font-size:clamp(1.5rem, 3vw, 2.8rem);
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  user-select:none;
+  color:#ffd166;
+  -webkit-text-stroke: 2px black;
+
+  text-shadow:
+    0 0 10px rgba(255,209,102,0.9),
+    0 0 25px rgba(255,209,102,0.7),
+    0 0 50px rgba(255,200,80,0.5);
+
+  animation: titleZoomGlow 3.5s ease-in-out infinite;
+}
+
+.title span{
+  color:#fff0c2;
+  text-shadow:
+    0 0 8px rgba(255,240,200,0.9),
+    0 0 20px rgba(255,220,150,0.6);
+}
+     @keyframes titleZoomGlow{
+  0%,100%{
+    transform:translateX(-50%) scale(1);
+    opacity:0.95;
+    text-shadow:
+      0 0 10px rgba(255,209,102,0.9),
+      0 0 25px rgba(255,209,102,0.7),
+      0 0 50px rgba(255,200,80,0.5);
+  }
+  50%{
+    transform:translateX(-50%) scale(1.08);
+    opacity:1;
+    text-shadow:
+      0 0 14px rgba(255,230,140,1),
+      0 0 32px rgba(255,215,100,0.85),
+      0 0 65px rgba(255,200,80,0.65);
+  }
+}
+
+    @keyframes titleBeat{
+      0%, 100%{ transform:translateX(-50%) scale(1); }
+      20%{ transform:translateX(-50%) scale(1.08); }
+      40%{ transform:translateX(-50%) scale(1.02); }
+      60%{ transform:translateX(-50%) scale(1.12); }
+      80%{ transform:translateX(-50%) scale(1.04); }
+    }
+
+    @keyframes titleColors{
+      0%{ color:#ff4db8; }
+      20%{ color:#7cf7ff; }
+      40%{ color:#ffd166; }
+      60%{ color:#80ed99; }
+      80%{ color:#c77dff; }
+      100%{ color:#ff4db8; }
+    }
+
+    @keyframes titleGlow{
+      0%,100%{
+        text-shadow:
+          0 0 8px currentColor,
+          0 0 18px currentColor,
+          0 0 40px currentColor,
+          0 0 70px rgba(255,255,255,.25);
+      }
+      50%{
+        text-shadow:
+          0 0 14px currentColor,
+          0 0 28px currentColor,
+          0 0 58px currentColor,
+          0 0 95px rgba(255,255,255,.35);
+      }
+    }
+
+    .bottom-panel{
+      position:fixed;
+      left:50%;
+      bottom:34px;
+      transform:translateX(-50%);
+      z-index:4;
+      pointer-events:none;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+    }
+
+    .caption{
+      font-size:1.08rem;
+      color:#f6f6f6;
+      text-shadow:0 0 8px rgba(255,255,255,.18);
+    }
+
+    .music-status{
+      position:fixed;
+      top:20px;
+      left:20px;
+      z-index:5;
+      color:#ffd5f0;
+      font-size:.9rem;
+      text-shadow:0 0 10px rgba(255,77,184,.5);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .audio-btn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:10;
+      border:none;
+      border-radius:999px;
+      padding:12px 18px;
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      backdrop-filter:blur(8px);
+      box-shadow:0 0 14px rgba(255,255,255,.15);
+    }
+
+    .audio-btn:hover{
+      transform:scale(1.05);
+    }
+
+    .audio-btn.playing{
+      background:linear-gradient(135deg,#ff4db8,#8f5bff);
+    }
+
+    .heart{
+      position:fixed;
+      color:#ff5fc0;
+      font-size:18px;
+      z-index:3;
+      pointer-events:none;
+      animation:riseHeart linear forwards;
+      text-shadow:0 0 12px rgba(255,77,184,.6);
+    }
+
+    @keyframes riseHeart{
+      0%{
+        transform:translateY(0) scale(.7);
+        opacity:0;
+      }
+      15%{ opacity:1; }
+      100%{
+        transform:translateY(-140px) scale(1.25);
+        opacity:0;
+      }
+    }
+
+    @media (max-width:700px){
+      .moon{
+        width:90px;
+        height:90px;
+      }
+
+      .caption{
+        font-size:.95rem;
+      }
+
+      .music-status{
+        font-size:.8rem;
+        top:16px;
+        left:16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="birthday-bg">
+  <div class="bokeh"></div>
+
+  <div class="balloons left">
+    <span class="balloon pink"></span>
+    <span class="balloon gold"></span>
+    <span class="balloon white"></span>
+    <span class="balloon rose"></span>
+  </div>
+
+  <div class="balloons right">
+    <span class="balloon white"></span>
+    <span class="balloon gold"></span>
+    <span class="balloon pink"></span>
+    <span class="balloon rose"></span>
+  </div>
+
+  <div class="cake cake-left">
+    <div class="cake-top"></div>
+    <div class="cake-middle"></div>
+    <div class="cake-bottom"></div>
+    <div class="candle"></div>
+  </div>
+
+  <div class="cake cake-right">
+    <div class="cake-top"></div>
+    <div class="cake-middle"></div>
+    <div class="cake-bottom"></div>
+    <div class="candle"></div>
+  </div>
+
+  <div class="confetti"></div>
+</div>
+  <canvas id="scene3d"></canvas>
+  <div class="moon"></div>
+
+  <button id="audioBtn" class="audio-btn">▶ Música</button>
+
+  <div class="ui">
+    <div class="title">
+      FELIZ CUMPLEAÑOS MI NIÑA
+    </div>
+  </div>
+
+  <div class="bottom-panel">
+    <div class="caption">Te amo más cada día</div>
+  </div>
+
+  <div class="music-status" id="musicStatus">Música: pausada</div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="deysi.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script type="module">
+    import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+    import { OrbitControls } from "https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js?module";
+
+    const canvas = document.getElementById("scene3d");
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, -0.5, 10);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true
+    });
+    renderer.setPixelRatio(1);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.enableZoom = true;
+    controls.minDistance = 3;
+    controls.maxDistance = 120;
+    controls.zoomSpeed = 1.2;
+    controls.enableRotate = true;
+    controls.rotateSpeed = 0.9;
+    controls.enablePan = false;
+    controls.minPolarAngle = 0.05;
+    controls.maxPolarAngle = Math.PI - 0.05;
+    controls.target.set(0, -1, 0);
+    controls.update();
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambient);
+
+    const pinkLight = new THREE.PointLight(0xff66cc, 2.8, 50);
+    pinkLight.position.set(5, 4, 8);
+    scene.add(pinkLight);
+
+    const violetLight = new THREE.PointLight(0x8f5bff, 2.4, 50);
+    violetLight.position.set(-6, -2, 6);
+    scene.add(violetLight);
+
+    const whiteLight = new THREE.PointLight(0xffffff, 1.2, 30);
+    whiteLight.position.set(0, 6, 7);
+    scene.add(whiteLight);
+
+    const saturnGroup = new THREE.Group();
+    saturnGroup.position.y = -1;
+    scene.add(saturnGroup);
+
+    const planetGeometry = new THREE.SphereGeometry(2.1, 24, 24);
+    const planetMaterial = new THREE.MeshStandardMaterial({
+      color: 0xb88b7a,
+      roughness: 1,
+      metalness: 0.05
+    });
+
+    const planet = new THREE.Mesh(planetGeometry, planetMaterial);
+    saturnGroup.add(planet);
+
+    const textureCanvas = document.createElement("canvas");
+    textureCanvas.width = 512;
+    textureCanvas.height = 128;
+    const ctx = textureCanvas.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, textureCanvas.width, textureCanvas.height);
+    grad.addColorStop(0, "#5a3d38");
+    grad.addColorStop(0.25, "#b38772");
+    grad.addColorStop(0.5, "#7b5a50");
+    grad.addColorStop(0.75, "#d5a690");
+    grad.addColorStop(1, "#5f463f");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+
+    for(let i = 0; i < 300; i++){
+      const x = Math.random() * textureCanvas.width;
+      const y = Math.random() * textureCanvas.height;
+      const w = Math.random() * 80 + 10;
+      const h = Math.random() * 4 + 1;
+      ctx.fillStyle = `rgba(${150 + Math.random()*70}, ${95 + Math.random()*55}, ${70 + Math.random()*50}, ${Math.random()*0.08})`;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    const planetTexture = new THREE.CanvasTexture(textureCanvas);
+    planetMaterial.map = planetTexture;
+    planetMaterial.needsUpdate = true;
+
+    const ringGeometry = new THREE.RingGeometry(2.8, 4.3, 48);
+    const ringMaterial = new THREE.MeshBasicMaterial({
+      color: 0xd9c9ff,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.7
+    });
+    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+    ring.rotation.x = Math.PI / 2.6;
+    ring.rotation.y = 0.25;
+    saturnGroup.add(ring);
+
+    const ringGlowGeometry = new THREE.RingGeometry(2.95, 4.5, 32);
+    const ringGlowMaterial = new THREE.MeshBasicMaterial({
+      color: 0xff6ecf,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.15
+    });
+    const ringGlow = new THREE.Mesh(ringGlowGeometry, ringGlowMaterial);
+    ringGlow.rotation.x = Math.PI / 2.6;
+    ringGlow.rotation.y = 0.25;
+    saturnGroup.add(ringGlow);
+
+    const particlesCount = 500;
+    const positions = new Float32Array(particlesCount * 3);
+
+    for(let i = 0; i < particlesCount; i++){
+      positions[i * 3] = (Math.random() - 0.5) * 65;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 65;
+    }
+
+    const particlesGeometry = new THREE.BufferGeometry();
+    particlesGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+    const particlesMaterial = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.08,
+      transparent: true,
+      opacity: 0.95
+    });
+
+    const starField = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(starField);
+
+    const starsContainer = document.getElementById("stars");
+    for(let i = 0; i < 100; i++){
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      const size = Math.random() * 2.8 + 1;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.animationDuration = (Math.random() * 3 + 1.2) + "s";
+      s.style.animationDelay = (Math.random() * 3) + "s";
+      starsContainer.appendChild(s);
+    }
+
+    const photoPaths = [
+      "./foto1.jpeg",
+      "./foto2.jpeg",
+      "./foto3.jpeg",
+      "./foto4.jpeg",
+      "./foto5.jpeg",
+      "./foto6.jpeg",
+      "./foto7.jpeg"
+    ];
+
+    function createTextSprite(text) {
+      const textCanvas = document.createElement("canvas");
+      const context = textCanvas.getContext("2d");
+
+      textCanvas.width = 512;
+      textCanvas.height = 128;
+
+      context.clearRect(0, 0, textCanvas.width, textCanvas.height);
+      context.font = "bold 48px Arial";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillStyle = "#ffd0f2";
+      context.shadowColor = "#ff4db8";
+      context.shadowBlur = 8;
+      context.fillText(text, textCanvas.width / 2, textCanvas.height / 2);
+
+      const texture = new THREE.CanvasTexture(textCanvas);
+      texture.needsUpdate = true;
+
+      const material = new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false
+      });
+
+      const sprite = new THREE.Sprite(material);
+      sprite.scale.set(4.2, 1.1, 1);
+
+      return sprite;
+    }
+
+    function createPhotoSprite(path) {
+      const texture = new THREE.TextureLoader().load(path);
+      const material = new THREE.SpriteMaterial({
+  map: texture,
+  transparent: true,
+  depthWrite: false,
+
+});
+
+      const sprite = new THREE.Sprite(material);
+      sprite.scale.set(3.2, 4.2, 1);
+      return sprite;
+    }
+
+    const centerText = createTextSprite("DEYSI 💖");
+    centerText.scale.set(6, 1.8, 1);
+    centerText.renderOrder = 10;
+    centerText.material.depthTest = false;
+    saturnGroup.add(centerText);
+
+    const planetRadius = 2.1;
+    const centerOffset = 0.18;
+    const tempVec = new THREE.Vector3();
+
+    const photoGroup = new THREE.Group();
+    saturnGroup.add(photoGroup);
+
+    const sphereRadius = 8;
+    const totalPhotos = photoPaths.length;
+
+    photoPaths.forEach((path, i) => {
+      const sprite = createPhotoSprite(path);
+
+      const phi = Math.acos(1 - 2 * ((i + 0.5) / totalPhotos));
+      const theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
+
+      const x = sphereRadius * Math.sin(phi) * Math.cos(theta);
+      const y = sphereRadius * Math.cos(phi);
+      const z = sphereRadius * Math.sin(phi) * Math.sin(theta);
+
+      sprite.position.set(x, y, z);
+      photoGroup.add(sprite);
+    });
+
+    function spawnHeart(x, y){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤";
+      heart.style.left = x + "px";
+      heart.style.top = y + "px";
+      heart.style.fontSize = (14 + Math.random() * 18) + "px";
+      heart.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3200);
+    }
+
+    const music = document.getElementById("bgMusic");
+    const audioBtn = document.getElementById("audioBtn");
+    const musicStatus = document.getElementById("musicStatus");
+
+    let musicStarted = false;
+
+    function updateAudioButton(){
+      if (!music.paused) {
+        audioBtn.textContent = "⏸ Pausar";
+        audioBtn.classList.add("playing");
+        if (musicStatus) musicStatus.textContent = "Música: sonando";
+      } else {
+        audioBtn.textContent = "▶ Música";
+        audioBtn.classList.remove("playing");
+        if (musicStatus) musicStatus.textContent = "Música: pausada";
+      }
+    }
+
+    audioBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+
+      try {
+        if (music.paused) {
+          music.volume = 0.6;
+          await music.play();
+          musicStarted = true;
+        } else {
+          music.pause();
+        }
+        updateAudioButton();
+      } catch (err) {
+        if (musicStatus) musicStatus.textContent = "Música: no se pudo reproducir";
+        console.error("Error al reproducir audio:", err);
+      }
+    });
+
+    async function startMusicOnce() {
+      if (musicStarted) return;
+      try {
+        music.volume = 0.6;
+        await music.play();
+        musicStarted = true;
+        updateAudioButton();
+      } catch (err) {
+        if (musicStatus) musicStatus.textContent = "Música: no se pudo reproducir";
+      }
+    }
+
+    window.addEventListener("pointerdown", async (e) => {
+      if (e.target.closest("#audioBtn")) return;
+
+      startMusicOnce();
+
+      for(let i = 0; i < 3; i++){
+        setTimeout(() => {
+          spawnHeart(
+            e.clientX + (Math.random() * 50 - 25),
+            e.clientY + (Math.random() * 30 - 15)
+          );
+        }, i * 80);
+      }
+    });
+
+    music.addEventListener("ended", updateAudioButton);
+    music.addEventListener("pause", updateAudioButton);
+    music.addEventListener("play", updateAudioButton);
+
+    music.addEventListener("error", () => {
+      if (musicStatus) musicStatus.textContent = "Música: archivo no encontrado";
+      console.error("No se pudo cargar el archivo de audio. Revisa el nombre y la ruta.");
+    });
+
+    updateAudioButton();
+
+    const clock = new THREE.Clock();
+
+    function animate(){
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      planet.rotation.y += 0.0028;
+
+      saturnGroup.position.y = -1 + Math.sin(t * 0.8) * 0.12;
+      controls.target.set(0, saturnGroup.position.y, 0);
+
+      photoGroup.rotation.y += 0.0018;
+      photoGroup.rotation.x += 0.0003;
+
+      tempVec.copy(camera.position);
+      saturnGroup.worldToLocal(tempVec);
+      tempVec.normalize();
+      centerText.position.copy(tempVec.multiplyScalar(planetRadius + centerOffset));
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(1);
+    });
+  </script>
+</body>
+</html>
